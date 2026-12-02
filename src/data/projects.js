@@ -4,6 +4,7 @@ import { cycleOfDarkness } from './cycleOfDarkness';
 import { treeBreakdown } from './treeBreakdown';
 import { escapeExeBreakdown } from './escapeExe';
 import { clippingMaskBreakdown } from './clippingMask';
+import { timeLoopForestBreakdown } from './timeLoopForest';
 
 // Project data is grouped by section so the home page and detail routes share one source.
 export const projectSections = [
@@ -96,6 +97,8 @@ export const projectSections = [
         solo: true,
         videoId: '4uXXVPfQtk8',
         link: 'https://ceramicwitch.itch.io/time-loop-forest',
+        breakdownTitle: 'Breakdown',
+        breakdown: timeLoopForestBreakdown,
       },
     ],
   },

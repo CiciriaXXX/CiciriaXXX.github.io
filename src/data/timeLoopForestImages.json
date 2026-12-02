@@ -1,0 +1,20 @@
+{
+    "gmtk-rankings":  {
+                          "src":  "/time-loop-forest/gmtk-rankings.png",
+                          "fullSrc":  "/time-loop-forest/gmtk-rankings.png",
+                          "width":  932,
+                          "height":  228
+                      },
+    "community-rank":  {
+                           "src":  "/time-loop-forest/community-rank.jpg",
+                           "fullSrc":  "/time-loop-forest/community-rank.jpg",
+                           "width":  928,
+                           "height":  318
+                       },
+    "player-comments":  {
+                            "src":  "/time-loop-forest/player-comments.jpg",
+                            "fullSrc":  "/time-loop-forest/player-comments.jpg",
+                            "width":  784,
+                            "height":  1024
+                        }
+}
