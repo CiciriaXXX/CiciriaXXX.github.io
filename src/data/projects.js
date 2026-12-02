@@ -3,6 +3,7 @@ import { sisterhoodPasture } from './sisterhoodPasture';
 import { cycleOfDarkness } from './cycleOfDarkness';
 import { treeBreakdown } from './treeBreakdown';
 import { escapeExeBreakdown } from './escapeExe';
+import { clippingMaskBreakdown } from './clippingMask';
 
 // Project data is grouped by section so the home page and detail routes share one source.
 export const projectSections = [
@@ -54,6 +55,8 @@ export const projectSections = [
         ],
         videoId: 'Mv3JA6N7eDg',
         link: 'https://ceramicwitch.itch.io/clippingmask',
+        breakdownTitle: 'Breakdown',
+        breakdown: clippingMaskBreakdown,
       },
       {
         id: 2,

@@ -58,7 +58,7 @@ export function StudyContent({ section }) {
       {section.blocks?.map((block, index) => {
         if (block.type === 'escape-diagram') return <EscapeDiagram key={index} block={block} />;
         if (block.type === 'technical-intro') return (
-          <div key={index} className="technical-intro">
+          <div key={index} className={`technical-intro${block.layout ? ` technical-intro-${block.layout}` : ''}`}>
             <StudyMedia block={block.media} />
             <StudyContent section={{ blocks: block.blocks, lang: section.lang, layout: 'compact' }} />
           </div>

@@ -1,0 +1,164 @@
+{
+    "palette-saccharide":  {
+                               "src":  "/clipping-mask/palette-saccharide.png",
+                               "fullSrc":  "/clipping-mask/palette-saccharide.png",
+                               "width":  464,
+                               "height":  120
+                           },
+    "ref-windows-paint":  {
+                              "src":  "/clipping-mask/ref-windows-paint.png",
+                              "fullSrc":  "/clipping-mask/ref-windows-paint.png",
+                              "width":  583,
+                              "height":  852
+                          },
+    "level-1-surface":  {
+                            "src":  "/clipping-mask/level-1-surface.png",
+                            "fullSrc":  "/clipping-mask/level-1-surface.png",
+                            "width":  965,
+                            "height":  513
+                        },
+    "level-1-underlying":  {
+                               "src":  "/clipping-mask/level-1-underlying.png",
+                               "fullSrc":  "/clipping-mask/level-1-underlying.png",
+                               "width":  962,
+                               "height":  509
+                           },
+    "level-2-surface":  {
+                            "src":  "/clipping-mask/level-2-surface.png",
+                            "fullSrc":  "/clipping-mask/level-2-surface.png",
+                            "width":  966,
+                            "height":  514
+                        },
+    "level-2-underlying":  {
+                               "src":  "/clipping-mask/level-2-underlying.png",
+                               "fullSrc":  "/clipping-mask/level-2-underlying.png",
+                               "width":  964,
+                               "height":  515
+                           },
+    "level-3-surface":  {
+                            "src":  "/clipping-mask/level-3-surface.png",
+                            "fullSrc":  "/clipping-mask/level-3-surface.png",
+                            "width":  966,
+                            "height":  511
+                        },
+    "level-3-underlying":  {
+                               "src":  "/clipping-mask/level-3-underlying.png",
+                               "fullSrc":  "/clipping-mask/level-3-underlying.png",
+                               "width":  963,
+                               "height":  516
+                           },
+    "level-4-surface":  {
+                            "src":  "/clipping-mask/level-4-surface.png",
+                            "fullSrc":  "/clipping-mask/level-4-surface.png",
+                            "width":  966,
+                            "height":  509
+                        },
+    "level-4-underlying":  {
+                               "src":  "/clipping-mask/level-4-underlying.png",
+                               "fullSrc":  "/clipping-mask/level-4-underlying.png",
+                               "width":  962,
+                               "height":  517
+                           },
+    "level-5-surface":  {
+                            "src":  "/clipping-mask/level-5-surface.png",
+                            "fullSrc":  "/clipping-mask/level-5-surface.png",
+                            "width":  968,
+                            "height":  514
+                        },
+    "level-5-underlying":  {
+                               "src":  "/clipping-mask/level-5-underlying.png",
+                               "fullSrc":  "/clipping-mask/level-5-underlying.png",
+                               "width":  964,
+                               "height":  519
+                           },
+    "level-6-surface":  {
+                            "src":  "/clipping-mask/level-6-surface.png",
+                            "fullSrc":  "/clipping-mask/level-6-surface.png",
+                            "width":  963,
+                            "height":  512
+                        },
+    "level-6-underlying":  {
+                               "src":  "/clipping-mask/level-6-underlying.png",
+                               "fullSrc":  "/clipping-mask/level-6-underlying.png",
+                               "width":  964,
+                               "height":  511
+                           },
+    "level-7-surface":  {
+                            "src":  "/clipping-mask/level-7-surface.png",
+                            "fullSrc":  "/clipping-mask/level-7-surface.png",
+                            "width":  966,
+                            "height":  511
+                        },
+    "level-7-underlying":  {
+                               "src":  "/clipping-mask/level-7-underlying.png",
+                               "fullSrc":  "/clipping-mask/level-7-underlying.png",
+                               "width":  963,
+                               "height":  512
+                           },
+    "level-8-surface":  {
+                            "src":  "/clipping-mask/level-8-surface.png",
+                            "fullSrc":  "/clipping-mask/level-8-surface.png",
+                            "width":  964,
+                            "height":  514
+                        },
+    "level-8-underlying":  {
+                               "src":  "/clipping-mask/level-8-underlying.png",
+                               "fullSrc":  "/clipping-mask/level-8-underlying.png",
+                               "width":  966,
+                               "height":  530
+                           },
+    "playtest-showcase":  {
+                              "src":  "/clipping-mask/playtest-showcase.jpg",
+                              "fullSrc":  "/clipping-mask/playtest-showcase.jpg",
+                              "width":  1706,
+                              "height":  1279
+                          },
+    "ui-visual-guide":  {
+                            "src":  "/clipping-mask/ui-visual-guide.png",
+                            "fullSrc":  "/clipping-mask/ui-visual-guide.png",
+                            "width":  197,
+                            "height":  559
+                        },
+    "shader-before-unapplied":  {
+                                    "src":  "/clipping-mask/shader-before-unapplied.png",
+                                    "fullSrc":  "/clipping-mask/shader-before-unapplied.png",
+                                    "width":  376,
+                                    "height":  376
+                                },
+    "shader-before-applied":  {
+                                  "src":  "/clipping-mask/shader-before-applied.png",
+                                  "fullSrc":  "/clipping-mask/shader-before-applied.png",
+                                  "width":  376,
+                                  "height":  376
+                              },
+    "shader-after-unapplied":  {
+                                   "src":  "/clipping-mask/shader-after-unapplied.png",
+                                   "fullSrc":  "/clipping-mask/shader-after-unapplied.png",
+                                   "width":  376,
+                                   "height":  376
+                               },
+    "shader-after-applied":  {
+                                 "src":  "/clipping-mask/shader-after-applied.png",
+                                 "fullSrc":  "/clipping-mask/shader-after-applied.png",
+                                 "width":  376,
+                                 "height":  376
+                             },
+    "ui-frame-prefab":  {
+                            "src":  "/clipping-mask/ui-frame-prefab.png",
+                            "fullSrc":  "/clipping-mask/ui-frame-prefab.png",
+                            "width":  1024,
+                            "height":  588
+                        },
+    "bg-calibration-frame":  {
+                                 "src":  "/clipping-mask/bg-calibration-frame.png",
+                                 "fullSrc":  "/clipping-mask/bg-calibration-frame.png",
+                                 "width":  640,
+                                 "height":  360
+                             },
+    "level-9-exit":  {
+                         "src":  "/clipping-mask/level-9-exit.png",
+                         "fullSrc":  "/clipping-mask/level-9-exit.png",
+                         "width":  1024,
+                         "height":  572
+                     }
+}
