@@ -266,7 +266,7 @@ const LEVEL_CHAPTERS = [
       { id: '1-2', formula: 'A, B ⊢ A ∧ B', goal: 'Introduce conjunction introduction (∧I)', story: 'Leah teaches the basics and mentions the Academy ignores workshop fault logs' },
       { id: '1-3', formula: 'A ∧ B ⊢ A', goal: 'Introduce conjunction elimination (∧E)', story: 'No dialogue (focused single-rule practice)' },
       { id: '1-4', formula: 'A ∧ B ⊢ B ∧ A', goal: 'Combine ∧E and ∧I to swap order', story: 'Nora spots workshop weaves inside civic devices; Arthur credits Academy programs' },
-      { id: '1-5', formula: 'A ∧ (B ∧ C) ⊢ (A ∧ B) ∧ C', goal: 'Parse nested cuts across multiple nodes', story: 'Nora finds Arthur’s notebook and recognizes the structural isomorphism' },
+      { id: '1-5', formula: 'A ∧ (B ∧ C) ⊢ (A ∧ B) ∧ C', goal: 'Read nested cuts across multiple nodes', story: 'Nora finds Arthur’s notebook and sees that both systems share the same structure' },
     ],
   },
   {
@@ -276,7 +276,7 @@ const LEVEL_CHAPTERS = [
       { id: '2-2', formula: '⊢ A → A', goal: 'Introduce implication introduction (→I) & scope', story: 'Leah explains temporary assumptions; Nora slips into Academy phrasing' },
       { id: '2-3', formula: 'A → B, B → C ⊢ A → C', goal: 'Chain →E inside an →I sub-proof', story: 'Arthur dismisses craft overlap as mere experience without formal definitions' },
       { id: '2-4', formula: '⊢ A → (B → A)', goal: 'Nested implications & multi-layer scope', story: 'A sparking loom prompts Leah to reveal her rejected humidity report' },
-      { id: '2-5', formula: '(A ∧ B) → C ⊢ A → (B → C)', goal: 'Synthesize conjunction and nested implication', story: 'Nora questions why identical rules count as “knowledge” only in symbols' },
+      { id: '2-5', formula: '(A ∧ B) → C ⊢ A → (B → C)', goal: 'Combine conjunction and nested implication', story: 'Nora questions why identical rules count as “knowledge” only in symbols' },
     ],
   },
   {
@@ -284,7 +284,7 @@ const LEVEL_CHAPTERS = [
     rows: [
       { id: '3-1', formula: 'A ⊢ A ∨ B', goal: 'Introduce disjunction introduction (∨I)', story: 'New municipal automata orders arrive; Leah worries about damp weather' },
       { id: '3-2', formula: 'A ∨ B ⊢ B ∨ A', goal: 'Introduce disjunction elimination (∨E) & case splits', story: 'After heavy rain, automata read conflicting states; the Academy blames the workshop' },
-      { id: '3-3', formula: '(A → C) ∧ (B → C) ⊢ (A ∨ B) → C', goal: 'Synthesize conjunction, implication, and disjunction', story: 'District-wide shutdowns trigger an audit; Leah produces her rejected log' },
+      { id: '3-3', formula: '(A → C) ∧ (B → C) ⊢ (A ∨ B) → C', goal: 'Combine conjunction, implication, and disjunction', story: 'District-wide shutdowns trigger an audit; Leah produces her rejected log' },
     ],
   },
   {
@@ -292,7 +292,7 @@ const LEVEL_CHAPTERS = [
     rows: [
       { id: '4-1', formula: '⊥ ⊢ A', goal: 'Introduce Principle of Explosion (⊥E)', story: 'Shutdown logs show every inference was legal—contradiction drove the chaos' },
       { id: '4-2', formula: 'A → B ⊢ (B → ⊥) → (A → ⊥)', goal: 'Negation as implication of ⊥ (contraposition)', story: 'Nora traces the root cause to the excluded humidity premise' },
-      { id: '4-3', formula: 'A ∧ (A → ⊥) ⊢ B', goal: 'Contradiction triggering explosion (finale)', story: 'A live humidity re-test overturns the false premise and credits Leah in the archive' },
+      { id: '4-3', formula: 'A ∧ (A → ⊥) ⊢ B', goal: 'Contradiction triggering explosion (finale)', story: 'A live humidity re-test disproves the false premise and credits Leah in the archive' },
     ],
   },
 ];

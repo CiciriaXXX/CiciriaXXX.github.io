@@ -10,9 +10,9 @@ export const timeLoopForestBreakdown = [
     hideSubsectionsInContents: true,
     lang: 'en',
     blocks: [
-      p('**Natural looping through a move limit:** Starting from the “LOOP” theme, I wanted a short story-driven puzzle where players uncover the way out across repeated loops. Locking solutions behind scripted repeat playthroughs felt too contrived, so I introduced a **per-loop move limit** instead—letting repetition emerge naturally as players memorize paths and carry knowledge from one run to the next.'),
-      p('**Abstracting exploration into cards:** With only four days to build a project from scratch alone—handling art, narrative, and code—I abstracted spatial exploration into a **tabletop card-flipping grid**. Framing the forest as cards kept the programming scope manageable while tying each card encounter directly to short narrative beats.'),
-      p('**Two layers of “LOOP”:** Beyond the mechanical time-and-state reset, I also wanted the theme to echo an **emotional cycle of grief**. Early on, card encounters reveal that Lily never fully understood why Livia (implicitly her mother) could not accept Grandma’s death. Because the people we see every day are easy to take for granted until they are gone, Lily only realizes what Livia meant to her after losing her—and ends up **repeating the same inability to let go**.'),
+      p('**Natural looping through a move limit:** Starting from the “LOOP” theme, I wanted a short story-driven puzzle where players find the way out across repeated loops. Forcing scripted repeat playthroughs felt too artificial, so I added a **per-loop move limit** instead—letting repetition happen naturally as players memorize paths and carry knowledge into the next run.'),
+      p('**Turning exploration into cards:** With only four days to build a game from scratch alone—handling art, story, and code—I turned map exploration into a **tabletop card-flipping grid**. Framing the forest as cards kept the coding scope manageable while tying each card encounter directly to short story moments.'),
+      p('**Two layers of “LOOP”:** Beyond the mechanical time reset, I also wanted the theme to reflect an **emotional cycle of grief**. Early on, card encounters show that Lily never fully understood why Livia (implicitly her mother) could not accept Grandma’s death. Because the people we see every day are easy to take for granted until they are gone, Lily only realizes what Livia meant to her after losing her—and ends up **repeating the same inability to let go**.'),
     ],
   },
   {
@@ -21,7 +21,7 @@ export const timeLoopForestBreakdown = [
     hideSubsectionsInContents: true,
     lang: 'en',
     blocks: [
-      p('Out of more than 9,000 entries in GMTK Game Jam 2025, the game placed **#52 in Narrative (4.316)**, **#128 in Artwork (4.526)**, and **#188 in Enjoyment (4.158)**. Because the jam only publishes per-category rankings, a community-compiled average table across all five categories placed the game at **#51 overall**.'),
+      p('Out of more than 9,000 entries in GMTK Game Jam 2025, the game placed **#52 in Narrative (4.316)**, **#128 in Artwork (4.526)**, and **#188 in Enjoyment (4.158)**. Because the jam only publishes per-category rankings, a community-made average table across all five categories placed the game at **#51 overall**.'),
       {
         type: 'figure-gallery',
         layout: 'tlf-rankings',
@@ -38,12 +38,12 @@ export const timeLoopForestBreakdown = [
           ),
         ],
       },
-      p('Player comments on the jam page gave consistent feedback on both strengths and rough edges:'),
+      p('Player comments on the jam page gave consistent feedback on what worked well and what needed improvement:'),
       {
         type: 'list',
         items: [
-          '**What resonated:** Players responded most strongly to the **pixel art and story atmosphere**, noting how the visuals and narrative worked together despite the small scope.',
-          '**Main friction points:** The most frequent criticism was that **typewriter dialogue could not be sped up or skipped**—which became tedious when lines repeated across loops. Some players also noted that the core gameplay felt relatively light and short.',
+          '**What stood out:** Players responded most strongly to the **pixel art and story atmosphere**, noting how the visuals and narrative worked together despite the small scope.',
+          '**Main issues:** The most common criticism was that **typewriter dialogue could not be sped up or skipped**, which grew tiring when lines repeated across loops. Some players also noted that the core gameplay felt light and short.',
         ],
       },
       {
@@ -65,9 +65,9 @@ export const timeLoopForestBreakdown = [
     hideSubsectionsInContents: true,
     lang: 'en',
     blocks: [
-      p('**Why dialogue skipping was left out:** During the jam, I tried to keep the implementation as simple as possible. I treated skipping the typewriter effect as **secondary polish**, pushed it to the end of the task list, and ran out of time before submission.'),
-      p('**Post-jam update:** After voting closed, I added `SkipTyping()` to both `DialogueSystem` and `CGSystem` so **pressing `Space` mid-line stops the typewriter coroutine and reveals the full line immediately**, letting players move quickly through repeated loops.'),
-      p('**Takeaway:** In a game built around repetition, **high-frequency micro-interactions like text pacing and skip controls are not optional polish**—they directly shape how the core loop feels. Shipping this rough, tightly coupled first solo build also motivated me to practice **cleaner, modular architecture** in my next jam project, Escape.exe.'),
+      p('**Why dialogue skipping was left out:** During the jam, I tried to keep the code as simple as possible. I treated skipping the typewriter effect as **extra polish**, pushed it to the end of the task list, and ran out of time before submission.'),
+      p('**Post-jam update:** After voting closed, I added `SkipTyping()` to both `DialogueSystem` and `CGSystem` so **pressing `Space` mid-line stops the typewriter coroutine and shows the full line right away**, letting players move quickly through repeated loops.'),
+      p('**Takeaway:** In a game built around repetition, **frequent interactions like text speed and skip controls are not optional polish**—they directly shape how the core loop feels. Shipping this rough, tightly coupled first solo build also motivated me to practice **cleaner, modular architecture** in my next jam project, Escape.exe.'),
     ],
   },
 ];
