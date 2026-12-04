@@ -27,7 +27,7 @@ export const textrixVeritatisBreakdown = [
               figure('ref-incredible-pm', 'The Incredible Proof Machine · Node-based natural deduction exercises', 'Screenshot of The Incredible Proof Machine problem index displaying symbolic natural deduction proofs across sessions.'),
             ],
           },
-          p('Since the SHE NiCeST hackathon encouraged female perspectives and unconventional game formats, I used the jam to **strip away logical notation and defamiliarize natural deduction**—recasting formal proof as a node-based textile craft without announcing at the outset that the player is doing mathematics. This concealment serves two purposes. Experientially, removing intimidating symbolic armor lowers the psychological barrier so players can discover through play that formal deduction is neither as esoteric nor as inaccessible as its reputation suggests. Conceptually, when “high abstract logic” wears the form of threads and looms, it feels remarkably like a calm manual craft—an intentional dissonance hinting that **the boundary between “prestigious knowledge” and “ordinary craft” is largely drawn by notation and authority.**'),
+          p('Since the SheNicest hackathon encouraged female perspectives and unconventional game formats, I used the jam to **strip away logical notation and defamiliarize natural deduction**—recasting formal proof as a node-based textile craft without announcing at the outset that the player is doing mathematics. This concealment serves two purposes. Experientially, removing intimidating symbolic armor lowers the psychological barrier so players can discover through play that formal deduction is neither as esoteric nor as inaccessible as its reputation suggests. Conceptually, when “high abstract logic” wears the form of threads and looms, it feels remarkably like a calm manual craft—an intentional dissonance hinting that **the boundary between “prestigious knowledge” and “ordinary craft” is largely drawn by notation and authority.**'),
           diagram(
             'logic-primer',
             'Modus Ponens at a glance · Comparing symbolic deduction with the in-game node flow',
@@ -151,9 +151,9 @@ export const textrixVeritatisBreakdown = [
     blocks: [
       {
         type: 'technical-intro',
-        media: figure('showcase-playtest', 'SHE NiCeST Hackathon offline booth playtesting', 'Two visitors playing Textrix Veritatis together on a laptop at the SHE NiCeST Hackathon exhibition booth.'),
+        media: figure('showcase-playtest', 'SheNicest Hackathon offline booth playtesting', 'Two visitors playing Textrix Veritatis together on a laptop at the SheNicest Hackathon exhibition booth.'),
         blocks: [
-          p('At the **SHE NiCeST Hackathon** offline showcase, Textrix Veritatis placed **5th out of 40 teams** in the Game Track under jury scoring, earning **Third Place** and the **People’s Choice Award**.'),
+          p('At the **SheNicest Hackathon** offline showcase, Textrix Veritatis placed **5th out of 40 teams** in the Game Track under jury scoring, earning **Third Place** and the **People’s Choice Award**.'),
           p('Live booth playtesting and judge feedback confirmed that the symbol-free visual framing drew in players without math backgrounds, while revealing clear usability hurdles around port direction, node readability, error feedback, and difficulty pacing. I addressed these in a targeted post-jam pass (`v1.1–v1.2`).'),
         ],
       },
@@ -161,9 +161,9 @@ export const textrixVeritatisBreakdown = [
         type: 'figure-gallery',
         layout: 'textrix-awards',
         media: [
-          figure('award-ranking', 'Jury standings · 5th / 40 teams', 'SHE NiCeST Hackathon Game Track top-five ranking table listing Textrix Veritatis at #5.'),
-          figure('award-third-prize', 'Third Place certificate · 4th–5th in jury scoring', 'Official SHE NiCeST Hackathon Game Track Third Place certificate for Textrix Veritatis.'),
-          figure('award-peoples-choice', 'People’s Choice Award · Top 10 in public voting', 'Official SHE NiCeST Hackathon Game Track People’s Choice Award certificate for Textrix Veritatis.'),
+          figure('award-ranking', 'Jury standings · 5th / 40 teams', 'SheNicest Hackathon Game Track top-five ranking table listing Textrix Veritatis at #5.'),
+          figure('award-third-prize', 'Third Place certificate · 4th–5th in jury scoring', 'Official SheNicest Hackathon Game Track Third Place certificate for Textrix Veritatis.'),
+          figure('award-peoples-choice', 'People’s Choice Award · Top 10 in public voting', 'Official SheNicest Hackathon Game Track People’s Choice Award certificate for Textrix Veritatis.'),
         ],
       },
     ],
