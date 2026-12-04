@@ -5,6 +5,7 @@ import { treeBreakdown } from './treeBreakdown';
 import { escapeExeBreakdown } from './escapeExe';
 import { clippingMaskBreakdown } from './clippingMask';
 import { timeLoopForestBreakdown } from './timeLoopForest';
+import { textrixVeritatisBreakdown } from './textrixVeritatis';
 
 // Project data is grouped by section so the home page and detail routes share one source.
 export const projectSections = [
@@ -37,6 +38,8 @@ export const projectSections = [
         ],
         videoId: 'c8p_lA0UTy4',
         link: 'https://yiyuanli.itch.io/textrix-veritatis',
+        breakdownTitle: 'Breakdown',
+        breakdown: textrixVeritatisBreakdown,
       },
       {
         id: 3,

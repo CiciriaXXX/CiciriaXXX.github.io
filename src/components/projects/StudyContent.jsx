@@ -1,5 +1,6 @@
 import { ProjectMedia } from './ProjectMedia';
 import { EscapeDiagram } from './EscapeDiagrams';
+import { TextrixDiagram } from './TextrixDiagrams';
 import './technicalStudy.css';
 
 const mediaTypes = new Set(['animation-gallery', 'interaction-animations', 'animation-comparisons', 'annotated-diagrams', 'pixel-icons', 'movement-comparison', 'room-gallery', 'pending-media', 'process-steps', 'release-chart']);
@@ -57,6 +58,7 @@ export function StudyContent({ section }) {
       )}
       {section.blocks?.map((block, index) => {
         if (block.type === 'escape-diagram') return <EscapeDiagram key={index} block={block} />;
+        if (block.type === 'textrix-diagram') return <TextrixDiagram key={index} block={block} />;
         if (block.type === 'technical-intro') return (
           <div key={index} className={`technical-intro${block.layout ? ` technical-intro-${block.layout}` : ''}`}>
             <StudyMedia block={block.media} />

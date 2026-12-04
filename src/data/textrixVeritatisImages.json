@@ -1,0 +1,152 @@
+{
+  "award-peoples-choice": {
+    "src": "/textrix-veritatis/award-peoples-choice.webp",
+    "fullSrc": "/textrix-veritatis/award-peoples-choice.webp",
+    "width": 724,
+    "height": 1024
+  },
+  "award-ranking": {
+    "src": "/textrix-veritatis/award-ranking.webp",
+    "fullSrc": "/textrix-veritatis/award-ranking.webp",
+    "width": 547,
+    "height": 1024
+  },
+  "award-third-prize": {
+    "src": "/textrix-veritatis/award-third-prize.webp",
+    "fullSrc": "/textrix-veritatis/award-third-prize.webp",
+    "width": 724,
+    "height": 1024
+  },
+  "iter-border-after": {
+    "src": "/textrix-veritatis/iter-border-after.webp",
+    "fullSrc": "/textrix-veritatis/iter-border-after.webp",
+    "width": 761,
+    "height": 488
+  },
+  "iter-border-before": {
+    "src": "/textrix-veritatis/iter-border-before.webp",
+    "fullSrc": "/textrix-veritatis/iter-border-before.webp",
+    "width": 900,
+    "height": 542
+  },
+  "iter-error-after": {
+    "src": "/textrix-veritatis/iter-error-after.webp",
+    "fullSrc": "/textrix-veritatis/iter-error-after.webp",
+    "width": 561,
+    "height": 257
+  },
+  "iter-error-before": {
+    "src": "/textrix-veritatis/iter-error-before.webp",
+    "fullSrc": "/textrix-veritatis/iter-error-before.webp",
+    "width": 594,
+    "height": 324
+  },
+  "iter-imp-after": {
+    "src": "/textrix-veritatis/iter-imp-after.webp",
+    "fullSrc": "/textrix-veritatis/iter-imp-after.webp",
+    "width": 352,
+    "height": 265
+  },
+  "iter-imp-before": {
+    "src": "/textrix-veritatis/iter-imp-before.webp",
+    "fullSrc": "/textrix-veritatis/iter-imp-before.webp",
+    "width": 386,
+    "height": 296
+  },
+  "iter-notebook-auto": {
+    "src": "/textrix-veritatis/iter-notebook-auto.webp",
+    "fullSrc": "/textrix-veritatis/iter-notebook-auto.webp",
+    "width": 1200,
+    "height": 665
+  },
+  "iter-or-after": {
+    "src": "/textrix-veritatis/iter-or-after.webp",
+    "fullSrc": "/textrix-veritatis/iter-or-after.webp",
+    "width": 311,
+    "height": 308
+  },
+  "iter-or-before": {
+    "src": "/textrix-veritatis/iter-or-before.webp",
+    "fullSrc": "/textrix-veritatis/iter-or-before.webp",
+    "width": 413,
+    "height": 355
+  },
+  "iter-port-after": {
+    "src": "/textrix-veritatis/iter-port-after.webp",
+    "fullSrc": "/textrix-veritatis/iter-port-after.webp",
+    "width": 715,
+    "height": 228
+  },
+  "iter-port-before": {
+    "src": "/textrix-veritatis/iter-port-before.webp",
+    "fullSrc": "/textrix-veritatis/iter-port-before.webp",
+    "width": 475,
+    "height": 151
+  },
+  "pattern-editor": {
+    "src": "/textrix-veritatis/pattern-editor.webp",
+    "fullSrc": "/textrix-veritatis/pattern-editor.webp",
+    "width": 301,
+    "height": 377
+  },
+  "proof-board-example": {
+    "src": "/textrix-veritatis/proof-board-example.webp",
+    "fullSrc": "/textrix-veritatis/proof-board-example.webp",
+    "width": 1400,
+    "height": 788
+  },
+  "ref-incredible-pm": {
+    "src": "/textrix-veritatis/ref-incredible-pm.webp",
+    "fullSrc": "/textrix-veritatis/ref-incredible-pm.webp",
+    "width": 1200,
+    "height": 527
+  },
+  "ref-jacquard-cards": {
+    "src": "/textrix-veritatis/ref-jacquard-cards.webp",
+    "fullSrc": "/textrix-veritatis/ref-jacquard-cards.webp",
+    "width": 1280,
+    "height": 1920
+  },
+  "ref-mucha-art-nouveau": {
+    "src": "/textrix-veritatis/ref-mucha-art-nouveau.webp",
+    "fullSrc": "/textrix-veritatis/ref-mucha-art-nouveau.webp",
+    "width": 1000,
+    "height": 1334
+  },
+  "ref-qed": {
+    "src": "/textrix-veritatis/ref-qed.webp",
+    "fullSrc": "/textrix-veritatis/ref-qed.webp",
+    "width": 1200,
+    "height": 1082
+  },
+  "ref-strange-horticulture": {
+    "src": "/textrix-veritatis/ref-strange-horticulture.webp",
+    "fullSrc": "/textrix-veritatis/ref-strange-horticulture.webp",
+    "width": 960,
+    "height": 540
+  },
+  "screen-story": {
+    "src": "/textrix-veritatis/screen-story.webp",
+    "fullSrc": "/textrix-veritatis/screen-story.webp",
+    "width": 1600,
+    "height": 900
+  },
+  "screen-title": {
+    "src": "/textrix-veritatis/screen-title.webp",
+    "fullSrc": "/textrix-veritatis/screen-title.webp",
+    "width": 1600,
+    "height": 900
+  },
+  "showcase-playtest": {
+    "src": "/textrix-veritatis/showcase-playtest.webp",
+    "fullSrc": "/textrix-veritatis/showcase-playtest.webp",
+    "width": 1024,
+    "height": 767
+  },
+  "ref-turing-complete": {
+    "src": "/textrix-veritatis/ref-turing-complete.webp",
+    "fullSrc": "/textrix-veritatis/ref-turing-complete.webp",
+    "width": 1200,
+    "height": 675
+  }
+}
