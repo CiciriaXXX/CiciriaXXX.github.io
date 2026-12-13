@@ -17,16 +17,16 @@ export const treeUnderwaterRendering = {
   layout: 'compact',
   lang: 'en',
   blocks: [
-    panel('layers', '01 / Water Underside', [
+    panel('layers', '1. Water Underside', [
       figure('underside', '01 · Water underside', 'The gradient-colored water underside, with underwater terrain and grass still clearly visible.'),
     ], [
-      p('**Simplifying the underside for its visible area**: Players stay near the surface after entering the water, so its underside occupies only a small part of the view. There are no scenes viewed from deeper underwater looking up. I therefore represent the underside with a color gradient, omitting full underwater reflection and refraction calculations.'),
+      p('**Matching shader cost to player viewpoints:** Players only wade near the surface and never look up from deep underwater, so the underside occupies just a thin strip of the screen. A clean color gradient fits the painted style without paying for full underwater reflection and refraction.'),
     ]),
-    panel('waterline', '02 / Wave-Following Waterline', [
+    panel('waterline', '2. Wave-Following Waterline', [
       figure('waterline', '02 · With the waterline', 'The waterline added along the boundary, with underwater terrain and grass still clear.'),
     ], [
-      p('**Generating an underwater mask**: Use the water surface mesh as the top of a closed volume, adding sides and a bottom. Apply the same Gerstner wave displacement to its top. A separate render pass classifies whether each pixel’s position on the camera’s near clipping plane lies inside the water and writes the result to a screen-space mask.'),
-      p('**Extracting the waterline**: Sample the mask at the current pixel and its four axial neighbors, then subtract the minimum value from the maximum to find the boundary. Average the results at two sampling radii to control line width and edge softness, then apply the line color and opacity over the scene.'),
+      p('**Closed volume mask for exact wave contact:** Extending the Gerstner-displaced surface into a closed mesh lets a dedicated pass test whether each pixel on the camera’s near plane sits underwater, producing a screen-space mask that follows waves precisely.'),
+      p('**Two-radius edge detection:** Detecting the mask boundary across four axial neighbors at two sampling radii draws an anti-aliased waterline with independent width and softness controls.'),
     ], [
       p('**Classifying the water volume**: Render both sides of the closed mesh with a separate depth buffer to retain the nearest intersection beyond the near clipping plane. A back face at that intersection indicates a ray exiting the water from inside. Store this flag in R and the intersection’s view-space depth in G.'),
       code('WaterVolumeMask.shader · Volume classification', `float4 Frag(Varyings Input, FRONT_FACE_TYPE Face : FRONT_FACE_SEMANTIC) : SV_Target
@@ -51,11 +51,10 @@ float LineMask = 0.5 * (MaskEdge(UV, HalfWidth, UnderWaterMask)
     + MaskEdge(UV, HalfWidth + _WaterlineSettings.y, UnderWaterMask));
 half LineAlpha = LineMask * _WaterlineColor.a;`),
     ]),
-    panel('turbidity', '03 / Underwater Distance Fog', [
+    panel('turbidity', '3. Underwater Distance Fog', [
       figure('turbidity', '03 · With underwater distance fog', 'Blue-green distance fog added beneath the waterline, fading distant underwater scenery into the water color.'),
     ], [
-      p('**Measuring the underwater ray length**: Within the underwater mask, read the scene depth and water-exit depth and use the nearer endpoint. Subtract the near clipping distance, then account for the viewing direction to convert view-space depth into distance along the ray.'),
-      p('**Blending fog color by distance**: Calculate the blend weight with `1 - exp(-density * max(0, distance - startDistance))` to fade the scene toward blue-green. The start distance preserves nearby grass details, density controls how quickly distant scenery fades, and maximum opacity limits the final obscuration.'),
+      p('**True ray-distance attenuation:** Inside the underwater mask, taking the nearer of scene depth and water-exit depth and converting it to actual distance along the view ray drives an exponential blue-green fog—keeping nearby grass sharp via a start distance while gently obscuring distant beds.'),
     ], [
       code('WaterlineOverlay.shader · Underwater distance and exponential attenuation', `float SceneEyeDepth = LinearEyeDepth(SampleSceneDepth(UV), _ZBufferParams);
 float3 NearWS = ComputeWorldSpacePosition(UV, UNITY_NEAR_CLIP_VALUE, UNITY_MATRIX_I_VP);
@@ -65,20 +64,19 @@ half FogAmount = min(_WaterlineFog.z,
     1.0 - exp(-_WaterlineFog.x * max(0.0, WaterDistance - _WaterlineFog.y)));
 Scene = lerp(Scene, _WaterlineFogColor.rgb, FogAmount);`),
     ]),
-    panel('reflection', '04 / Reflections Near the Waterline', [
+    panel('reflection', '4. Reflections Near the Waterline', [
       figure('reflection-last', 'Comparison · Blend depth colors, then reflection', 'Adding reflection last leaves strong reflection detail in the shallow shoreline water.'),
       figure('shallow-last', 'Selected · Blend water and reflection, then shallow color', 'Adding shallow-water color last creates a softer transition between visible terrain and the water surface.'),
     ], [
-      p('**Changing the blend order**: Blending deep and shallow colors before adding reflection made the shoreline look busy, with reflections overlapping underwater detail. I instead blend deep-water color with reflection using Fresnel, then add refracted scene color according to water depth, revealing more terrain in shallow areas.'),
-      p('**Reflections overridden near the waterline**: Adding refracted color last also weakens the reflection. When the shallow-water weight becomes too high near the waterline, refraction overrides the reflection even with a Fresnel weight close to 1.'),
+      p('**Visual-first blend order:** Physically, adding reflections last makes more sense, but it left the shallow shoreline cluttered with overlapping riverbed detail and strong reflections. Prioritizing the painted look, I blend deep water with reflections first via Fresnel, then layer shallow refraction on top by depth for a softer, cleaner bank transition.'),
+      p('**Fixing grazing-angle reflection loss:** That blend order created one edge case right at the waterline—high shallow-water weights could overpower reflections even at near-horizontal viewing angles where Fresnel approaches 1.'),
       {
         type: 'figure-gallery', media: [
           figure('grazing-before', 'Before · Reflection overridden near the waterline', 'An unwanted dark refraction result appears across the narrow surface band near the waterline.'),
           figure('grazing-after', 'After · Restored reflection-dominant surface', 'Reflections restored to the narrow surface band while retaining the underwater effects.'),
         ],
       },
-      p('**Controlling the correction by height and viewing angle**: Derive a proximity weight from the camera’s distance to the base water height and a grazing-angle weight from `1 - saturate(dot(float3(0, 1, 0), ViewDirWS))`. Shape each transition with `smoothstep` and multiply the weights. As the camera approaches the surface and the view becomes nearly horizontal, blend toward the reflection color; elsewhere, retain the original blend.'),
-      p('**Adding an off-white fill near the waterline**: I excluded the white skybox from the reflection texture, leaving a black background to preserve the painting’s deep blue water when viewed from shore. Displaying that texture directly after entering the water produced harsh black areas near the waterline. I blend dark reflection areas toward an off-white color in the correction branch to achieve the intended look from this viewpoint.'),
+      p('**Height-and-angle override with off-white sky fill:** When the camera sits close to the surface at a grazing angle, a smooth height × angle weight blends back to a reflection-dominant pass (`GrazeLook`). Because the reflection texture excludes the skybox (leaving black gaps for shore views), this grazing branch fills dark background regions with soft off-white to avoid harsh black bands at eye level.'),
     ], [
       p('**Filling dark reflection areas**: Take the reflection texture’s maximum RGB component, remap it with `smoothstep`, and invert the result to blend between the reflection and fill colors. Dark areas receive more fill while brighter areas retain the reflection.'),
       graph('graph-grazing-correction', 'Reflection color and dark-area fill', 'ASE nodes using the reflection texture’s maximum RGB component and Smoothstep to control the fill, producing GrazeLook.'),

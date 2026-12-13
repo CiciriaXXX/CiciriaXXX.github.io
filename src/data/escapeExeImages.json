@@ -1,0 +1,80 @@
+﻿{
+    "flow-zh":  {
+                    "src":  "/escape-exe/flow-zh.png",
+                    "fullSrc":  "/escape-exe/flow-zh.png",
+                    "width":  1099,
+                    "height":  1646
+                },
+    "flow-en":  {
+                    "src":  "/escape-exe/flow-en.png",
+                    "fullSrc":  "/escape-exe/flow-en.png",
+                    "width":  3297,
+                    "height":  4938
+                },
+    "assets-zh":  {
+                      "src":  "/escape-exe/assets-zh.png",
+                      "fullSrc":  "/escape-exe/assets-zh.png",
+                      "width":  875,
+                      "height":  1037
+                  },
+    "assets-en":  {
+                      "src":  "/escape-exe/assets-en.png",
+                      "fullSrc":  "/escape-exe/assets-en.png",
+                      "width":  1600,
+                      "height":  1344
+                  },
+    "prefab-hierarchy":  {
+                             "src":  "/escape-exe/prefab-hierarchy.png",
+                             "fullSrc":  "/escape-exe/prefab-hierarchy.png",
+                             "width":  348,
+                             "height":  373
+                         },
+    "dialogue-inspector":  {
+                               "src":  "/escape-exe/dialogue-inspector.png",
+                               "fullSrc":  "/escape-exe/dialogue-inspector.png",
+                               "width":  446,
+                               "height":  860
+                           },
+    "paper-icon-before":  {
+                              "src":  "/escape-exe/paper-icon-before.png",
+                              "fullSrc":  "/escape-exe/paper-icon-before.png",
+                              "width":  84,
+                              "height":  61
+                          },
+    "paper-icon-after":  {
+                             "src":  "/escape-exe/paper-icon-after.png",
+                             "fullSrc":  "/escape-exe/paper-icon-after.png",
+                             "width":  119,
+                             "height":  98
+                         },
+    "crash-edge-hint":  {
+                            "src":  "/escape-exe/crash-edge-hint.gif",
+                            "fullSrc":  "/escape-exe/crash-edge-hint.gif",
+                            "width":  480,
+                            "height":  268
+                        },
+    "hint-dialogue-1":  {
+                            "src":  "/escape-exe/hint-dialogue-1.png",
+                            "fullSrc":  "/escape-exe/hint-dialogue-1.png",
+                            "width":  1165,
+                            "height":  353
+                        },
+    "hint-dialogue-2":  {
+                            "src":  "/escape-exe/hint-dialogue-2.png",
+                            "fullSrc":  "/escape-exe/hint-dialogue-2.png",
+                            "width":  1079,
+                            "height":  273
+                        },
+    "hint-dialogue-3":  {
+                            "src":  "/escape-exe/hint-dialogue-3.png",
+                            "fullSrc":  "/escape-exe/hint-dialogue-3.png",
+                            "width":  1064,
+                            "height":  257
+                        },
+    "hint-dialogue-4":  {
+                            "src":  "/escape-exe/hint-dialogue-4.png",
+                            "fullSrc":  "/escape-exe/hint-dialogue-4.png",
+                            "width":  1083,
+                            "height":  263
+                        }
+}

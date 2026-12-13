@@ -27,7 +27,7 @@ export const cycleOfDarkness = {
   breakdown: [
     {
       id: 'contribution', title: "Project & Contributions", lang: "en", blocks: [
-        p("I took the Elite Fishman and Giant Fishman from animation sketches through pixel animation, AI, and combat integration. I also built most enemy AI state machines, wrote some code outside the editors, designed and assembled every level, and wrote environmental interaction code. The team's programmer provided the editors and underlying APIs; the team's artist supplied the environment assets."),
+        p("I took the Elite Fishman and Giant Fishman from animation sketches through pixel animation, AI, and combat integration. I also built most enemy AI state machines, wrote custom AI actions and environmental interaction scripts, and designed and assembled every level. The team's programmer provided the editors and underlying APIs; the team's artist supplied the environment assets."),
       ],
     },
     {
@@ -72,7 +72,7 @@ export const cycleOfDarkness = {
     },
     {
       id: 'rooms', title: "Room Design", lang: "en", blocks: [
-        p("All 12 rooms below are combat rooms, with no event rooms or shops; their combat design is independent of reward type. I built playable prototypes in Unity using functional blockout prefabs for interactables and existing enemies."),
+        p("All 12 rooms below are combat rooms. I built playable prototypes in Unity using functional blockout prefabs for interactables and existing enemies."),
         p("After team reviews of the prototypes, I arranged environmental props, lighting, and visual hierarchy, then added the interactable art as it became available."),
         p("The team's programmer handled room selection, connections, and the runtime framework."),
         h("Design Notes for Twelve Rooms"),
@@ -141,7 +141,7 @@ export const cycleOfDarkness = {
         p("Action roguelikes face a crowded market where distinctiveness matters. Our mechanics offered limited novelty, and creative decisions were spread across the team. Repeated compromises between different opinions left the setting and art direction without a clear identity. We concluded that adding more enemies and chapters would still struggle to give the game a convincing competitive edge."),
         {
           type: 'release-chart',
-          context: "Market context · added after development ended",
+          context: "Steam release trends · Action Roguelike tag",
           title: "Steam Releases Tagged Action Roguelike",
           series: [
             { year: 2021, count: 354 },
@@ -153,7 +153,7 @@ export const cycleOfDarkness = {
           source: 'https://steamdb.info/stats/releases/?tagid=42804',
           accessed: '2026-10-20',
         },
-        p("Frame-by-frame pixel animation also cost more time than expected. Melee wind-ups, strikes, hits and reactions, recovery, and movement need readable motion and smooth transitions. Each new enemy or move added drawing and integration work. Art suited to separate parts can reuse bones and interpolation through tools such as [Spine](https://esotericsoftware.com/spine-in-depth), and pixel art can use these methods too. We tried tools including PixelOver, but the results fell short of our expectations."),
+        p("At the start of the project, we assumed pixel art would save art time because of its lower resolution. In practice, making an action game in pixel art proved far more time-consuming: melee combat demands precise timing, smooth motion, and readable poses across wind-ups, strikes, hit reactions, and recovery. Because pixel art relied on frame-by-frame animation, every new enemy or attack multiplied both drawing and integration work. Unlike standard 2D (with skeletal tools such as [Spine](https://esotericsoftware.com/spine-in-depth)) or 3D pipelines where rigged animations are easy to reuse and adjust, frame-by-frame pixel art offered little room to cut that workload. We also tested experimental pixel-rigging tools such as PixelOver, but the output did not meet the precision required for action combat."),
       ],
     },
   ],

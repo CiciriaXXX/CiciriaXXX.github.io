@@ -118,7 +118,7 @@ export const projectSections = [
         category: 'First-Person Narrative Exploration',
         image: '/a-great-big-tree/cover.png',
         description:
-          'A first-person exploration game based on my grandfather Peng Rongxin’s xin fencai paintings—overglaze enamel paintings on porcelain plaques. Players enter the world of his paintings from an exhibition gallery, interacting with the world while listening to narration about his life.',
+          'A first-person exploration game inspired by my grandfather Peng Rongxin’s xin fencai paintings—overglaze enamel works on porcelain plaques. Players step from an exhibition gallery into his painted world, exploring the scene while listening to narration about his life.',
         details: 'Individual Project',
         tech: ['Unity'],
         completed: 'August–October 2026',
@@ -136,7 +136,7 @@ export const projectSections = [
         category: 'Shader & Rendering Studies',
         image: '/rendering-practice/cover.webp?v=user-stills',
         description:
-          'A series of rendering studies to deepen my understanding of shaders after learning the fundamentals of computer graphics. I primarily used Amplify Shader Editor, while most reference tutorials used different tools, such as Unreal Engine, Unity HLSL, and Shader Graph, or provided explanations without complete code. I made technical adjustments to improve the robustness of the effects and better match my aesthetic preferences.',
+          'A series of shader studies built after learning computer graphics fundamentals. Working primarily in Unity and Amplify Shader Editor, I adapted techniques from HLSL, Shader Graph, and Unreal references—and from concept-only breakdowns—while refining each shader for visual polish and stability.',
         details: 'Individual Project',
         completed: 'March–June 2026',
         tech: ['Unity', 'Amplify Shader Editor'],

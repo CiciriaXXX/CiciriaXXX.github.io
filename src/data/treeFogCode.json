@@ -4,13 +4,13 @@
       "type": "code",
       "caption": "Ray–box intersection",
       "language": "HLSL",
-      "code": "float2 IntersectBox(float3 OriginWS, float3 DirectionWS, float OpaqueDistance)\n{\n    float3 OriginOS = TransformWorldToObject(OriginWS);\n    float3 DirectionOS = mul((float3x3)UNITY_MATRIX_I_M, DirectionWS);\n    if (any((abs(DirectionOS) < 1e-7) & (abs(OriginOS) > 0.5))) return 0;\n    float3 InverseDirection = (step(0, DirectionOS) * 2 - 1) / max(abs(DirectionOS), 1e-7);\n    float3 PlaneA = (-0.5 - OriginOS) * InverseDirection;\n    float3 PlaneB = ( 0.5 - OriginOS) * InverseDirection;\n    float3 NearFace = min(PlaneA,PlaneB), FarFace = max(PlaneA,PlaneB);\n    float Enter = max(0, max(NearFace.x, max(NearFace.y, NearFace.z)));\n    float Leave = min(OpaqueDistance, min(FarFace.x, min(FarFace.y, FarFace.z)));\n    return float2(Enter,Leave);\n}"
+      "code": "float2 IntersectBox(float3 OriginWS, float3 DirectionWS, float OpaqueDistance)\n{\n    float3 OriginOS = TransformWorldToObject(OriginWS);\n    // Keep the length after scaling so the ray parameter stays in world metres.\n    float3 DirectionOS = mul((float3x3)UNITY_MATRIX_I_M, DirectionWS);\n\n    // A ray parallel to a slab can miss the box entirely.\n    if (any((abs(DirectionOS) < 1e-7) & (abs(OriginOS) > 0.5))) return 0;\n    float3 InvDir = (step(0, DirectionOS) * 2 - 1) / max(abs(DirectionOS), 1e-7);\n    float3 A = (-0.5 - OriginOS) * InvDir;\n    float3 B = ( 0.5 - OriginOS) * InvDir;\n    float3 NearFace = min(A, B);\n    float3 FarFace = max(A, B);\n\n    // Inside the volume, the entry face is already behind the camera.\n    float Enter = max(NearFace.x, max(NearFace.y, NearFace.z));\n    float Leave = min(FarFace.x, min(FarFace.y, FarFace.z));\n    return float2(max(0, Enter), min(OpaqueDistance, Leave));\n}"
     },
     {
       "type": "code",
       "caption": "Clipping the ray interval to scene depth (excerpt)",
       "language": "HLSL",
-      "code": "float2 UV = GetNormalizedScreenSpaceUV(Input.positionCS);\nfloat RawDepth = SampleSceneDepth(UV);\n#if !UNITY_REVERSED_Z\n    RawDepth = lerp(UNITY_NEAR_CLIP_VALUE, 1, RawDepth);\n#endif\nfloat3 OpaqueWS = ComputeWorldSpacePosition(UV, RawDepth, UNITY_MATRIX_I_VP);\nfloat3 DirectionWS = -GetWorldSpaceNormalizeViewDir(Input.positionWS);\n// Project the ray origin onto the camera plane for orthographic views.\nfloat3 OriginWS = GetCameraPositionWS();\nif (unity_OrthoParams.w > 0.5)\n    OriginWS = Input.positionWS - DirectionWS * dot(Input.positionWS - OriginWS, DirectionWS);\nfloat OpaqueDistance = max(0, dot(OpaqueWS - OriginWS, DirectionWS));\nfloat2 Interval = IntersectBox(OriginWS, DirectionWS, OpaqueDistance);\nif (Interval.y <= Interval.x) return 0;"
+      "code": "float2 UV = GetNormalizedScreenSpaceUV(Input.positionCS);\nfloat RawDepth = SampleSceneDepth(UV);\n#if !UNITY_REVERSED_Z\n    RawDepth = lerp(UNITY_NEAR_CLIP_VALUE, 1, RawDepth);\n#endif\nfloat3 OpaqueWS = ComputeWorldSpacePosition(UV, RawDepth, UNITY_MATRIX_I_VP);\nfloat3 DirectionWS = -GetWorldSpaceNormalizeViewDir(Input.positionWS);\nfloat3 OriginWS = GetCameraPositionWS();\n\n// In an orthographic view each pixel has a different ray origin.\nif (unity_OrthoParams.w > 0.5)\n{\n    float Distance = dot(Input.positionWS - OriginWS, DirectionWS);\n    OriginWS = Input.positionWS - DirectionWS * Distance;\n}\n\nfloat OpaqueDistance = max(0, dot(OpaqueWS - OriginWS, DirectionWS));\nfloat2 Interval = IntersectBox(OriginWS, DirectionWS, OpaqueDistance);\nif (Interval.y <= Interval.x) return 0;"
     }
   ],
   "dissolve": [
@@ -18,7 +18,7 @@
       "type": "code",
       "caption": "Scrolling noise and directional dissolution (excerpt)",
       "language": "HLSL",
-      "code": "float3 Frequency = max(_NoiseScale, 1e-6) * float3(1, max(_NoiseVerticalScale, 1e-4), 1);\n\nfloat3 SamplePositionOS = TransformWorldToObject(SamplePositionWS);\nfloat AlongZ = smoothstep(0, 1, SamplePositionOS.z + 0.5);\nfloat Dissolve = lerp(saturate(_DissolveNegativeZ), saturate(_DissolvePositiveZ), AlongZ);\nfloat Noise = SAMPLE_TEXTURE3D_LOD(_Noise3D, sampler_Linear_Mirror,\n    (SamplePositionWS - _NoiseScroll.xyz * _Time.y) * Frequency, 0).r;\n// At dissolve=0 all nonnegative noise values survive, so that face stays solid.\nfloat Threshold = Dissolve - max(_DissolveSoftness, 0.001);\nfloat Shape = smoothstep(Threshold, Dissolve, Noise);"
+      "code": "float3 Frequency = max(_NoiseScale, 1e-6) * float3(1, max(_NoiseVerticalScale, 1e-4), 1);\n\n// Break up one side of the fog and keep the opposite side dense.\nfloat3 PositionOS = TransformWorldToObject(PositionWS);\nfloat AlongZ = smoothstep(0, 1, PositionOS.z + 0.5);\nfloat Dissolve = lerp(_DissolveNegativeZ, _DissolvePositiveZ, AlongZ);\nfloat3 NoiseUV = (PositionWS - _NoiseScroll.xyz * _Time.y) * Frequency;\nfloat Noise = SAMPLE_TEXTURE3D_LOD(_Noise3D, sampler_Linear_Mirror, NoiseUV, 0).r;\nfloat Threshold = Dissolve - _DissolveSoftness;\nfloat Shape = smoothstep(Threshold, Dissolve, Noise);"
     }
   ],
   "height": [
@@ -26,7 +26,7 @@
       "type": "code",
       "caption": "Fading density near the top (excerpt)",
       "language": "HLSL",
-      "code": "float TopMetresPerUnit = rcp(max(length(UNITY_MATRIX_I_M[1].xyz), 1e-6));\n\nfloat BelowTop = max(0, 0.5 - SamplePositionOS.y) * TopMetresPerUnit;\nfloat HeightFade = _TopFadeHeight <= 0 ? 1 : smoothstep(0, _TopFadeHeight, BelowTop);"
+      "code": "float MetresPerUnit = rcp(max(length(UNITY_MATRIX_I_M[1].xyz), 1e-6));\n\n// Measure the fade in metres so resizing the box keeps the same soft edge.\nfloat BelowTop = max(0, 0.5 - PositionOS.y) * MetresPerUnit;\nfloat HeightFade = _TopFadeHeight <= 0 ? 1 : smoothstep(0, _TopFadeHeight, BelowTop);"
     }
   ],
   "edge": [
@@ -34,7 +34,7 @@
       "type": "code",
       "caption": "Edge weighting and color composition (excerpt)",
       "language": "HLSL",
-      "code": "float Edge = Dissolve <= 0 ? 0 :\n    1 - smoothstep(0, max(_EdgeWidth, 0.001), max(0, Noise - Threshold));\n// Weight edge colour by visible front-to-back contribution, not sample count.\nEdgeContribution += Edge * exp(-OpticalDepth) * (1 - exp(-PointDensity));\n\nfloat EdgeWeight = saturate(EdgeContribution / max(Opacity, 1e-5)) * saturate(_EdgeStrength);\nreturn half4(lerp(_FogColor.rgb, _EdgeColor.rgb, EdgeWeight), Opacity * saturate(_FogColor.a));"
+      "code": "// Only tint the part of this edge visible through the fog in front of it.\nfloat Edge = Dissolve <= 0 ? 0 :\n    1 - smoothstep(0, _EdgeWidth, max(0, Noise - Threshold));\nfloat Visibility = exp(-OpticalDepth);\nEdgeContribution += Edge * Visibility * (1 - exp(-StepDepth));\n\nfloat EdgeWeight = saturate(EdgeContribution / max(Opacity, 1e-5)) * _EdgeStrength;\nhalf3 Color = lerp(_FogColor.rgb, _EdgeColor.rgb, EdgeWeight);\nreturn half4(Color, Opacity * saturate(_FogColor.a));"
     }
   ],
   "accumulation": [
@@ -42,7 +42,7 @@
       "type": "code",
       "caption": "Step length, optical depth, and early termination (excerpt)",
       "language": "HLSL",
-      "code": "int Count = clamp((int)_Samples, 8, 128);\nfloat StepLength = (Interval.y - Interval.x) / Count;\n\nfloat PointDensity = Shape * max(_Density, 0) * HeightFade * Remaining * StepLength;\nOpticalDepth += PointDensity;\nif (OpticalDepth > 4.60517) break; // Less than one percent transmittance remains.\n\nfloat Opacity = 1 - exp(-OpticalDepth);"
+      "code": "int Count = clamp((int)_Samples, 8, 128);\nfloat StepLength = (Interval.y - Interval.x) / Count;\n\nfloat StepDepth = Shape * _Density * HeightFade * StepLength;\nOpticalDepth += StepDepth;\nif (OpticalDepth > 4.60517) break;  // Less than 1% of the light gets through.\n\nfloat Opacity = 1 - exp(-OpticalDepth);"
     }
   ]
 }

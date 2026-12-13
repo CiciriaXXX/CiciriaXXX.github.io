@@ -64,7 +64,7 @@
       "type": "code",
       "caption": "WatercolorReflection.shader · Directional accumulation (loop excerpt)",
       "language": "HLSL",
-      "code": "float Progress = (float)SampleIndex / (SampleCount - 1.0);\nfloat JitterNoise = Hash21(\n    BrushCell + float2(SampleIndex * 1.73, SampleIndex * 0.37)) * 2.0 - 1.0;\n\nfloat2 SampleUV = UV + float2(\n    JitterNoise * HorizontalSpan * (0.25 + Progress * 0.75),\n    VerticalSpan * Progress);\n\nfloat ValidSample = IsInsideTexture(SampleUV);\nfloat SampleWeight = lerp(1.0, 0.12, Progress) * ValidSample;\nhalf4 SampledColor = SAMPLE_TEXTURE2D(\n    _MainTex, sampler_MainTex, saturate(SampleUV));\n\nWeightedColor += SampledColor * SampleWeight;\nTotalWeight += SampleWeight;\nPigmentColor = max(PigmentColor,\n    lerp(RawReflection, SampledColor, ValidSample));"
+      "code": "float T = (float)I / (SampleCount - 1);\nfloat Jitter = Hash21(floor(BrushUV) + float2(1.73, 0.37) * I) * 2 - 1;\nfloat2 SampleUV = UV + float2(\n    Jitter * HorizontalSpan * lerp(0.25, 1.0, T), VerticalSpan * T);\n\n// A clamped border texel would leave a long stripe at the frame edge.\nfloat Valid = IsInsideTexture(SampleUV);\nfloat Weight = lerp(1.0, 0.12, T) * Valid;\nhalf4 Color = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, saturate(SampleUV));\nSum += Color * Weight;\nWeightSum += Weight;\nPigment = max(Pigment, lerp(Raw, Color, Valid));"
     },
     {
       "type": "paragraph",

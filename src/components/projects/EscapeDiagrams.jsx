@@ -137,7 +137,7 @@ function Minigames() {
     <Down label="AfterSceneLoadEvent reapplies recorded progress" />
     <div className="escape-node-grid">
       <Node icon={Check} title="MiniGame entries" detail="Completion flag + UnityEvent response" />
-      <Node icon={Layers} title="Snake / maze controllers" detail="Explicit level restoration" />
+      <Node icon={Layers} title="Snake / maze controllers" detail="Restore active level" />
     </div>
   </>;
 }
@@ -148,6 +148,6 @@ export function EscapeDiagram({ block }) {
   const Diagram = diagrams[block.diagram];
   return <figure className="escape-diagram" aria-label={block.label}>
     <div className="escape-diagram-canvas"><Diagram /></div>
-    <figcaption>{block.caption}</figcaption>
+    {block.caption && <figcaption>{block.caption}</figcaption>}
   </figure>;
 }

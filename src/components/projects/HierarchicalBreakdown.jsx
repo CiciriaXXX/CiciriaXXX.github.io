@@ -11,7 +11,7 @@ function Contents({ sections, project, jumpToSection, depth = 0 }) {
             <ol className="breakdown-tree-children breakdown-block-links">
               {section.blocks.filter((block) => ['heading', 'technical-panel'].includes(block.type) && block.id).map((block) => (
                 <li key={block.id}>
-                  <a href={`#${project.sectionPath}/${project.slug}`} onClick={(event) => jumpToSection(event, block.id)}>{(block.title ?? block.text).replace(/^\d+ \/ /, '')}</a>
+                  <a href={`#${project.sectionPath}/${project.slug}`} onClick={(event) => jumpToSection(event, block.id)}>{(block.title ?? block.text).replace(/^\d+(?: \/ |\.\s)/, '')}</a>
                 </li>
               ))}
             </ol>
