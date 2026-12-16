@@ -1,0 +1,134 @@
+{
+  "artist-portrait": {
+    "src": "/a-great-big-tree/design/artworks/artist-portrait-preview.webp",
+    "fullSrc": "/a-great-big-tree/design/artworks/artist-portrait.webp",
+    "width": 814,
+    "height": 585
+  },
+  "art-tree": {
+    "src": "/a-great-big-tree/design/artworks/art-tree-preview.webp",
+    "fullSrc": "/a-great-big-tree/design/artworks/art-tree.webp",
+    "width": 1100,
+    "height": 764
+  },
+  "art-peony": {
+    "src": "/a-great-big-tree/design/artworks/art-peony-preview.webp",
+    "fullSrc": "/a-great-big-tree/design/artworks/art-peony.webp",
+    "width": 448,
+    "height": 883
+  },
+  "art-summer": {
+    "src": "/a-great-big-tree/design/artworks/art-summer-preview.webp",
+    "fullSrc": "/a-great-big-tree/design/artworks/art-summer.webp",
+    "width": 657,
+    "height": 652
+  },
+  "other-plate": {
+    "src": "/a-great-big-tree/design/artworks/other-plate-preview.webp",
+    "fullSrc": "/a-great-big-tree/design/artworks/other-plate.webp",
+    "width": 720,
+    "height": 649
+  },
+  "other-blue-vase": {
+    "src": "/a-great-big-tree/design/artworks/other-blue-vase-preview.webp",
+    "fullSrc": "/a-great-big-tree/design/artworks/other-blue-vase.webp",
+    "width": 279,
+    "height": 720
+  },
+  "other-autumn-jar": {
+    "src": "/a-great-big-tree/design/artworks/other-autumn-jar-preview.webp",
+    "fullSrc": "/a-great-big-tree/design/artworks/other-autumn-jar.webp",
+    "width": 658,
+    "height": 720
+  },
+  "other-banyan-plaque": {
+    "src": "/a-great-big-tree/design/artworks/other-banyan-plaque-preview.webp",
+    "fullSrc": "/a-great-big-tree/design/artworks/other-banyan-plaque.webp",
+    "width": 720,
+    "height": 709
+  },
+  "other-greatwall-vase": {
+    "src": "/a-great-big-tree/design/artworks/other-greatwall-vase-preview.webp",
+    "fullSrc": "/a-great-big-tree/design/artworks/other-greatwall-vase.webp",
+    "width": 306,
+    "height": 720
+  },
+  "other-glaze-vase": {
+    "src": "/a-great-big-tree/design/artworks/other-glaze-vase-preview.webp",
+    "fullSrc": "/a-great-big-tree/design/artworks/other-glaze-vase.webp",
+    "width": 294,
+    "height": 584
+  },
+  "art-morning-2003": {
+    "src": "/a-great-big-tree/design/artworks/art-morning-2003-preview.webp",
+    "fullSrc": "/a-great-big-tree/design/artworks/art-morning-2003.webp",
+    "width": 720,
+    "height": 460
+  },
+  "art-spring-2006": {
+    "src": "/a-great-big-tree/design/artworks/art-spring-2006-preview.webp",
+    "fullSrc": "/a-great-big-tree/design/artworks/art-spring-2006.webp",
+    "width": 720,
+    "height": 687
+  },
+  "art-hill-2008": {
+    "src": "/a-great-big-tree/design/artworks/art-hill-2008-preview.webp",
+    "fullSrc": "/a-great-big-tree/design/artworks/art-hill-2008.webp",
+    "width": 720,
+    "height": 678
+  },
+  "art-autumn-2009": {
+    "src": "/a-great-big-tree/design/artworks/art-autumn-2009-preview.webp",
+    "fullSrc": "/a-great-big-tree/design/artworks/art-autumn-2009.webp",
+    "width": 720,
+    "height": 360
+  },
+  "art-morning-song-2009": {
+    "src": "/a-great-big-tree/design/artworks/art-morning-song-2009-preview.webp",
+    "fullSrc": "/a-great-big-tree/design/artworks/art-morning-song-2009.webp",
+    "width": 720,
+    "height": 354
+  },
+  "art-river-2010": {
+    "src": "/a-great-big-tree/design/artworks/art-river-2010-preview.webp",
+    "fullSrc": "/a-great-big-tree/design/artworks/art-river-2010.webp",
+    "width": 720,
+    "height": 484
+  },
+  "beat-sketches": {
+    "src": "/a-great-big-tree/design/beats/beat-sketches-preview.webp",
+    "fullSrc": "/a-great-big-tree/design/beats/beat-sketches.webp",
+    "width": 960,
+    "height": 540
+  },
+  "beat-mist-ox": {
+    "src": "/a-great-big-tree/design/beats/beat-mist-ox-preview.webp",
+    "fullSrc": "/a-great-big-tree/design/beats/beat-mist-ox.webp",
+    "width": 960,
+    "height": 540
+  },
+  "beat-peonies": {
+    "src": "/a-great-big-tree/design/beats/beat-peonies-preview.webp",
+    "fullSrc": "/a-great-big-tree/design/beats/beat-peonies.webp",
+    "width": 960,
+    "height": 540
+  },
+  "beat-fragments": {
+    "src": "/a-great-big-tree/design/beats/beat-fragments-preview.webp",
+    "fullSrc": "/a-great-big-tree/design/beats/beat-fragments.webp",
+    "width": 960,
+    "height": 540
+  },
+  "beat-gathering": {
+    "src": "/a-great-big-tree/design/beats/beat-gathering-preview.webp",
+    "fullSrc": "/a-great-big-tree/design/beats/beat-gathering.webp",
+    "width": 960,
+    "height": 540
+  },
+  "beat-gallery-handshake": {
+    "src": "/a-great-big-tree/design/beats/beat-gallery-handshake-preview.webp",
+    "fullSrc": "/a-great-big-tree/design/beats/beat-gallery-handshake.webp",
+    "width": 960,
+    "height": 540
+  }
+}

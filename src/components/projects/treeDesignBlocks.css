@@ -1,0 +1,332 @@
+/* Scoped styles for A Great Big Tree — Design section (portrait, restrained gallery & framed narrative cards). */
+
+/* Artist portrait paired with background paragraphs */
+.technical-intro-artist-portrait {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
+  gap: 28px;
+  align-items: start;
+}
+
+.technical-intro-artist-portrait > .study-figure {
+  order: 2;
+}
+
+.technical-intro-artist-portrait > .study-content {
+  order: 1;
+}
+
+.technical-intro-artist-portrait figcaption {
+  color: rgb(255 255 255 / 55%);
+  font-size: 12px;
+}
+
+.porcelain-showcase {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.porcelain-section-label {
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--color-accent);
+}
+
+.porcelain-section-label-muted {
+  margin: 0;
+  color: rgb(255 255 255 / 58%);
+  font-weight: 600;
+}
+
+/* 3 primary reference works: standalone, unboxed */
+.porcelain-primary-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.84fr) minmax(0, 0.94fr);
+  gap: 24px 20px;
+  align-items: start;
+}
+
+.porcelain-card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.porcelain-card-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 180ms ease;
+}
+
+.porcelain-card-frame:hover {
+  opacity: 0.88;
+}
+
+.porcelain-card-frame:focus-visible,
+.porcelain-strip-btn:focus-visible,
+.porcelain-strip-track:focus-visible,
+.narrative-arc-thumb:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+.porcelain-card-primary .porcelain-card-frame {
+  height: 268px;
+  justify-content: flex-start;
+  background: transparent;
+  padding: 0;
+}
+
+.porcelain-card-primary .porcelain-card-frame img {
+  display: block;
+  max-height: 100%;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Other works: borderless horizontal strip with ultra-light scrollbar */
+.porcelain-secondary-section {
+  padding-top: 18px;
+  border-top: 1px solid rgb(255 255 255 / 10%);
+}
+
+.porcelain-strip-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.porcelain-strip-controls {
+  display: flex;
+  gap: 6px;
+}
+
+.porcelain-strip-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid rgb(255 255 255 / 14%);
+  background: transparent;
+  color: rgb(255 240 189 / 72%);
+  transition: border-color 150ms, color 150ms;
+}
+
+.porcelain-strip-btn:hover {
+  border-color: rgb(255 240 189 / 65%);
+  color: var(--color-accent);
+}
+
+.porcelain-strip-track {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 240 189 / 18%) transparent;
+}
+
+.porcelain-strip-track::-webkit-scrollbar {
+  height: 3px;
+}
+
+.porcelain-strip-track::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.porcelain-strip-track::-webkit-scrollbar-thumb {
+  border: 0;
+  border-radius: 999px;
+  background: rgb(255 240 189 / 18%);
+}
+
+.porcelain-strip-track:hover::-webkit-scrollbar-thumb {
+  background: rgb(255 240 189 / 42%);
+}
+
+.porcelain-card-secondary {
+  flex: none;
+  scroll-snap-align: start;
+}
+
+.porcelain-card-secondary .porcelain-card-frame {
+  height: 172px;
+}
+
+.porcelain-card-secondary .porcelain-card-frame img {
+  display: block;
+  height: 100%;
+  width: auto;
+  max-width: 280px;
+  object-fit: contain;
+}
+
+.porcelain-card-caption {
+  margin-top: 8px !important;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.porcelain-card-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: rgb(255 255 255 / 88%);
+  line-height: 1.4;
+}
+
+.porcelain-card-primary .porcelain-card-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.porcelain-card-meta {
+  font-size: 12px;
+  color: rgb(255 255 255 / 55%);
+  line-height: 1.45;
+}
+
+.porcelain-card-role {
+  margin-top: 2px;
+  font-size: 12px;
+  color: rgb(255 255 255 / 76%);
+  line-height: 1.5;
+}
+
+/* Framed 6-beat narrative-to-gameplay grid */
+.narrative-arc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+  margin: 20px 0 0;
+}
+
+.narrative-arc-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgb(255 255 255 / 13%);
+  background: rgb(255 255 255 / 3%);
+  min-width: 0;
+}
+
+.narrative-arc-thumb {
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: rgb(0 0 0 / 24%);
+}
+
+.narrative-arc-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 280ms ease;
+}
+
+.narrative-arc-thumb:hover img {
+  transform: scale(1.03);
+}
+
+.narrative-arc-body {
+  padding: 12px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.narrative-arc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+}
+
+.narrative-arc-step {
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.narrative-arc-stage {
+  color: rgb(255 240 189 / 76%);
+}
+
+.narrative-arc-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: rgb(255 255 255 / 95%);
+  line-height: 1.35;
+}
+
+.narrative-arc-text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: rgb(255 255 255 / 72%);
+}
+
+@media (max-width: 1024px) {
+  .technical-intro-artist-portrait {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 260px);
+    gap: 20px;
+  }
+
+  .porcelain-primary-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .narrative-arc-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639px) {
+  .technical-intro-artist-portrait {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .technical-intro-artist-portrait > .study-figure {
+    order: 1;
+    width: min(100%, 340px);
+  }
+
+  .technical-intro-artist-portrait > .study-content {
+    order: 2;
+  }
+
+  .porcelain-primary-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .porcelain-card-primary .porcelain-card-frame {
+    height: 220px;
+  }
+
+  .porcelain-card-secondary .porcelain-card-frame {
+    height: 144px;
+  }
+
+  .narrative-arc-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
