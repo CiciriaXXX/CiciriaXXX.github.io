@@ -1,8 +1,7 @@
-import { Gamepad2, Github, Linkedin } from 'lucide-react';
 import { styles } from '../../styles/portfolioStyles';
 import { HeroImage } from './HeroImage';
 
-// Opening section with author identity, short bio, and icon-only social links.
+// Opening section with author identity and short bio.
 export function HeroSection({ personalInfo }) {
   return (
     <section id="home" className={styles.hero.section}>
@@ -19,17 +18,6 @@ export function HeroSection({ personalInfo }) {
               {personalInfo.bio}
             </p>
             <p className={styles.hero.bodySmall}>{personalInfo.creativeApproach}</p>
-          </div>
-          <div className={styles.hero.links}>
-            <a className={styles.hero.iconLink} href={personalInfo.links.itch} aria-label="Open Itch.io">
-              <Gamepad2 size={22} />
-            </a>
-            <a className={styles.hero.iconLink} href={personalInfo.links.github} aria-label="Open GitHub">
-              <Github size={22} />
-            </a>
-            <a className={styles.hero.iconLink} href={personalInfo.links.linkedin} aria-label="Open LinkedIn">
-              <Linkedin size={22} />
-            </a>
           </div>
         </div>
       </div>
